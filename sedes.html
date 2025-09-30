@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>DosiTech - Sedes</title>
+  <link rel="icon" href="logo2.png" type="image/png">
+  <link rel="stylesheet" href="estilos.css" />
+  <style>
+    /* Foto de perfil flotante abajo a la derecha */
+    #perfil-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
+    }
+    #perfil-container img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid #004aad;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    #perfil-container img:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 10px #004aad;
+    }
+    #perfil-menu {
+      display: none;
+      position: absolute;
+      bottom: 60px;
+      right: 0;
+      background: white;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    #perfil-menu button {
+      padding: 8px;
+      width: 100%;
+      border: none;
+      background: white;
+      cursor: pointer;
+      border-radius: 8px;
+      font-weight: bold;
+      color: #004aad;
+    }
+
+    /* Estilos para el mapa */
+    .mapa {
+      margin: 30px auto;
+      max-width: 900px;
+      text-align: center;
+    }
+    .mapa iframe {
+      width: 100%;
+      height: 400px;
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="barra-superior">
+      <div class="logo-nombre">
+        <img src="logo.jpg" alt="Logo DosiTech" class="logo">
+        <span class="nombre-sitio">DosiTech</span>
+      </div>
+      <nav class="menu-horizontal">
+        <ul>
+          <li><a href="index.html">INICIO</a></li>
+          <li><a href="nosotros.html">NOSOTROS</a></li>
+          <li><a href="sedes.html">SEDES</a></li>
+          <li><a href="contacto.html">CONTACTANOS</a></li>
+          <li><a href="login.html" id="login-link">INICIAR SESIÓN</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="sedes">
+    <div class="contenedor-sedes">
+      <h1 class="titulo-centrado">Nuestras Sedes</h1>
+
+      <div class="sede">
+        <img src="sede1.jpg" alt="Sede Bogotá" class="imagen-sede">
+        <div class="info-sede">
+          <h2>Bogotá</h2>
+          <p>Cra. 45 #26-85, Centro Internacional</p>
+          <p>Tel: (1) 350 8080</p>
+        </div>
+      </div>
+
+      <div class="sede">
+        <img src="sede2.jpg" alt="Sede Medellín" class="imagen-sede">
+        <div class="info-sede">
+          <h2>Medellín</h2>
+          <p>Cll. 10 #43A-25, El Poblado</p>
+          <p>Tel: (4) 444 9999</p>
+        </div>
+      </div>
+
+      <div class="sede">
+        <img src="sede3.jpg" alt="Sede Cali" class="imagen-sede">
+        <div class="info-sede">
+          <h2>Cali</h2>
+          <p>Av. 6N #24-45, Granada</p>
+          <p>Tel: (2) 668 3300</p>
+        </div>
+      </div>
+
+      <div class="sede">
+        <img src="sede4.jpg" alt="Sede Barranquilla" class="imagen-sede">
+        <div class="info-sede">
+          <h2>Barranquilla</h2>
+          <p>Cll. 75 #58-27, Alto Prado</p>
+          <p>Tel: (5) 385 2020</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mapa Mosquera -->
+  <div class="mapa">
+    <h2>Nuestra sede en Mosquera, Cundinamarca</h2>
+    <iframe 
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3977.040944991492!2d-74.2357832251834!3d4.705157941664174!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f77fef83db1a9%3A0x5b8f6aee4ed40e92!2sMosquera%2C%20Cundinamarca!5e0!3m2!1ses!2sco!4v1694880000000!5m2!1ses!2sco" 
+      allowfullscreen="" 
+      loading="lazy" 
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+
+  <!-- Foto de perfil flotante -->
+  <div id="perfil-container">
+    <img id="perfil-img" src="paciente.png" alt="Perfil">
+    <div id="perfil-menu">
+      <button id="logout-btn">Cerrar sesión</button>
+    </div>
+  </div>
+
+<script>
+  const usuario = JSON.parse(localStorage.getItem("usuario"));
+  const perfilContainer = document.getElementById("perfil-container");
+  const perfilImg = document.getElementById("perfil-img");
+  const perfilMenu = document.getElementById("perfil-menu");
+  const loginLink = document.getElementById("login-link");
+
+  // Mostrar perfil si hay usuario
+  if(usuario){
+    perfilImg.src = usuario.imagen ? usuario.imagen : "paciente.png";
+    if(loginLink) loginLink.style.display = "none";
+    perfilContainer.style.display = "block";
+  } else {
+    perfilContainer.style.display = "none";
+  }
+
+  // Toggle menú al hacer click en la imagen
+  perfilImg.addEventListener("click", ()=>{
+    perfilMenu.style.display = perfilMenu.style.display === "block" ? "none" : "block";
+  });
+
+  // Cerrar sesión
+  document.getElementById("logout-btn").addEventListener("click", ()=>{
+    localStorage.removeItem("usuario");
+    perfilContainer.style.display = "none"; // ocultar inmediatamente
+    if(loginLink) loginLink.style.display = "inline-block"; // mostrar login
+  });
+</script>
+
+</body>
+</html>

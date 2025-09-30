@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>DosiTech - Nosotros</title>
+  <link rel="icon" href="logo2.png" type="image/png">
+  <link rel="stylesheet" href="estilos.css" />
+  <style>
+    /* Foto de perfil flotante abajo a la derecha */
+    #perfil-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
+    }
+    #perfil-container img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid #004aad;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    #perfil-container img:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 10px #004aad;
+    }
+    #perfil-menu {
+      display: none;
+      position: absolute;
+      bottom: 60px;
+      right: 0;
+      background: white;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    #perfil-menu button {
+      padding: 8px;
+      width: 100%;
+      border: none;
+      background: white;
+      cursor: pointer;
+      border-radius: 8px;
+      font-weight: bold;
+      color: #004aad;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="barra-superior">
+      <div class="logo-nombre">
+        <img src="logo.jpg" alt="Logo DosiTech" class="logo">
+        <span class="nombre-sitio">DosiTech</span>
+      </div>
+      <nav class="menu-horizontal">
+        <ul>
+          <li><a href="index.html">INICIO</a></li>
+          <li><a href="nosotros.html">NOSOTROS</a></li>
+          <li><a href="sedes.html">SEDES</a></li>
+          <li><a href="contacto.html">CONTACTANOS</a></li>
+          <li><a href="login.html" id="login-link">INICIAR SESIÓN</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="pagina">
+    <div class="contenedor-nosotros">
+      <h1 class="titulo-centrado">¿Quiénes somos?</h1>
+      <p>DosiTech es una propuesta innovadora enfocada en mejorar el acceso y la administración de medicamentos mediante tecnología. Creamos un sistema automático que dispensa dosis médicas personalizadas a través de una máquina conectada a una app y una web.</p>
+
+      <div class="miembros animado-equipo">
+        <div class="miembro">
+          <img src="luz.jpg.png" alt="Integrante 1">
+          <h3>Sánchez Adriana</h3>
+          <p>Jefa de producción</p>
+        </div>
+        <div class="miembro">
+          <img src="cris.jpg.png" alt="Integrante 2">
+          <h3>Tunaroza Cristian</h3>
+          <p>Director general</p>
+        </div>
+      </div>
+
+      <div class="miembros animado-equipo" style="margin-top: 20px;">
+        <div class="miembro">
+          <img src="sua.jpg.png" alt="Integrante 3">
+          <h3>Sua Miguel</h3>
+          <p>Director de marketing</p>
+        </div>
+        <div class="miembro">
+          <img src="padilla.jpg.png" alt="Integrante 4">
+          <h3>Padilla Santiago</h3>
+          <p>Desarrollador web</p>
+        </div>
+      </div>
+
+      <h2 class="titulo-centrado">Nuestros servicios</h2>
+      <p>Ofrecemos una máquina expendedora de medicamentos inteligente conectada con una aplicación móvil y un portal web para que médicos y pacientes gestionen sus dosis de forma segura, rápida y automatizada.</p>
+
+      <h2 class="titulo-centrado">Misión</h2>
+      <p>Brindar soluciones tecnológicas en el sector salud que automaticen la entrega de medicamentos y mejoren la adherencia al tratamiento de los pacientes, reduciendo errores y facilitando el control médico.</p>
+
+      <h2 class="titulo-centrado">Visión</h2>
+      <p>Ser líderes en Colombia y América Latina en automatización médica, integrando tecnología avanzada que revolucione la manera en que se entregan y controlan los medicamentos.</p>
+
+      <h2 class="titulo-centrado">Objetivos</h2>
+      <ul class="datos-curiosos">
+        <li>✅ Automatizar la entrega de medicamentos con precisión.</li>
+        <li>✅ Facilitar la comunicación entre médicos y pacientes.</li>
+        <li>✅ Reducir errores humanos en el suministro de dosis.</li>
+        <li>✅ Implementar tecnología accesible y segura.</li>
+        <li>✅ Promover el uso responsable de la medicación.</li>
+      </ul>
+    </div>
+  </section>
+
+<!-- Foto de perfil flotante -->
+<div id="perfil-container">
+  <img id="perfil-img" src="paciente.png" alt="Perfil">
+  <div id="perfil-menu">
+    <button id="logout-btn">Cerrar sesión</button>
+  </div>
+</div>
+
+<script>
+  const usuario = JSON.parse(localStorage.getItem("usuario"));
+  const perfilContainer = document.getElementById("perfil-container");
+  const perfilImg = document.getElementById("perfil-img");
+  const perfilMenu = document.getElementById("perfil-menu");
+  const loginLink = document.getElementById("login-link");
+
+  // Mostrar perfil si hay usuario
+  if(usuario){
+    perfilImg.src = usuario.imagen ? usuario.imagen : "paciente.png";
+    if(loginLink) loginLink.style.display = "none";
+    perfilContainer.style.display = "block"; // aseguramos que se vea
+  } else {
+    perfilContainer.style.display = "none"; // oculto si no hay usuario
+  }
+
+  // Toggle menú al hacer click en la imagen
+  perfilImg.addEventListener("click", ()=>{
+    perfilMenu.style.display = perfilMenu.style.display === "block" ? "none" : "block";
+  });
+
+  // Cerrar sesión
+  document.getElementById("logout-btn").addEventListener("click", ()=>{
+    localStorage.removeItem("usuario");
+    perfilContainer.style.display = "none"; // ocultar inmediatamente
+    if(loginLink) loginLink.style.display = "inline-block"; // mostrar botón login
+  });
+</script>
+
+
+</body>
+</html>

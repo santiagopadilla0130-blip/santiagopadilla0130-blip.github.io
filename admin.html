@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DosiTech - Admin Usuarios</title>
+<link rel="icon" href="logo2.png" type="image/png">
+<style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+    h1 { color: #004aad; text-align: center; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 30px; background: white; }
+    th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+    th { background-color: #004aad; color: white; }
+    button { padding: 5px 10px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+    .suspender { background-color: #ff4d4d; color: white; }
+    .quitar { background-color: #4CAF50; color: white; }
+    .link-app { 
+        margin-top: 30px; 
+        text-align: center; 
+        padding: 15px; 
+        background: #fff; 
+        border: 1px solid #ccc; 
+        border-radius: 8px; 
+    }
+    .link-app a {
+        color: #004aad;
+        font-weight: bold;
+        text-decoration: none;
+    }
+    .link-app a:hover {
+        text-decoration: underline;
+    }
+</style>
+</head>
+<body>
+
+<h1>Administración de Usuarios</h1>
+
+<h2>Usuarios Activos</h2>
+<table id="tabla-activos">
+    <thead>
+        <tr>
+            <th>Correo</th>
+            <th>Imagen</th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<h2>Usuarios Suspendidos</h2>
+<table id="tabla-suspendidos">
+    <thead>
+        <tr>
+            <th>Correo</th>
+            <th>Imagen</th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<div class="link-app">
+    <p><strong>Link de la app si no se activa:</strong></p>
+    <a href="https://studio.firebase.google.com/studio-51099322" target="_blank">
+        https://studio.firebase.google.com/studio-51099322
+    </a>
+</div>
+
+<script>
+    // Traemos los pacientes del localStorage
+    let pacientes = JSON.parse(localStorage.getItem("usuarios")) || {};
+
+    function guardarPacientes() {
+        localStorage.setItem("usuarios", JSON.stringify(pacientes));
+    }
+
+    function renderizarTablas() {
+        const tablaActivos = document.querySelector("#tabla-activos tbody");
+        const tablaSuspendidos = document.querySelector("#tabla-suspendidos tbody");
+
+        tablaActivos.innerHTML = "";
+        tablaSuspendidos.innerHTML = "";
+
+        Object.keys(pacientes).forEach(email => {
+            const paciente = pacientes[email];
+            const fila = document.createElement("tr");
+            fila.innerHTML = `
+                <td>${email}</td>
+                <td><img src="${paciente.imagen}" alt="Perfil" width="40" height="40" style="border-radius:50%;"></td>
+                <td>
+                    ${!paciente.suspendido 
+                        ? `<button class="suspender" onclick="suspender('${email}')">Suspender</button>` 
+                        : `<button class="quitar" onclick="quitarSuspension('${email}')">Quitar suspensión</button>`}
+                </td>
+            `;
+            if(!paciente.suspendido){
+                tablaActivos.appendChild(fila);
+            } else {
+                tablaSuspendidos.appendChild(fila);
+            }
+        });
+    }
+
+    function suspender(email) {
+        pacientes[email].suspendido = true;
+        guardarPacientes();
+        renderizarTablas();
+    }
+
+    function quitarSuspension(email) {
+        pacientes[email].suspendido = false;
+        guardarPacientes();
+        renderizarTablas();
+    }
+
+    renderizarTablas();
+</script>
+
+</body>
+</html>

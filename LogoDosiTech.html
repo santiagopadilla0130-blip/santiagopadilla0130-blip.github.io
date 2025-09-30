@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Logo DosiTech</title>
+  <link rel="icon" href="logo2.png" type="image/png">
+  <link rel="stylesheet" href="estilos.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    /* Encabezado */
+    header {
+      background: linear-gradient(135deg, #004aad, #0077ff);
+      color: white;
+      text-align: center;
+      padding: 50px 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    header h1 { margin: 0; font-size: 2.5em; }
+    header p { margin-top: 10px; font-size: 1.2em; opacity: 0.9; }
+
+    /* Flecha de volver */
+    .flecha-volver {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: #004aad;
+      color: white;
+      font-size: 28px;
+      font-weight: bold;
+      text-decoration: none;
+      padding: 10px 15px;
+      border-radius: 50%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: background 0.3s, transform 0.2s;
+      z-index: 999;
+    }
+    .flecha-volver:hover {
+      background: #0077ff;
+      transform: scale(1.1);
+    }
+
+    /* Contenedor principal */
+    .contenido {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 20px;
+      text-align: center;
+    }
+
+    /* Imagen */
+    .imagen-logo {
+      width: 350px;
+      border-radius: 20px;
+      box-shadow: 0px 6px 15px rgba(0,0,0,0.2);
+      animation: flotar 3s ease-in-out infinite;
+    }
+    @keyframes flotar {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    /* Texto descriptivo */
+    .descripcion {
+      margin-top: 30px;
+      font-size: 1.2em;
+      line-height: 1.6;
+      color: #444;
+      padding: 0 20px;
+    }
+
+    /* Footer */
+    footer {
+      background: #004aad;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Flecha que lleva de vuelta a la galería -->
+  <a href="galeria.html" class="flecha-volver">←</a>
+
+  <header>
+    <h1>Logo de DosiTech</h1>
+    <p>Nuestra identidad visual y lo que representa</p>
+  </header>
+
+  <div class="contenido">
+    <img src="logo2.png" alt="Logo de DosiTech" class="imagen-logo">
+
+    <div class="descripcion">
+      <p>
+        El <strong>logo de DosiTech</strong> simboliza innovación, confianza y
+        compromiso con la salud digital. Cada línea y color fue diseñado para
+        reflejar la precisión tecnológica de nuestra máquina dispensadora y la
+        calidez humana de un equipo dedicado al bienestar de los pacientes.
+      </p>
+      <p>
+        Con tonos de azul y blanco, transmitimos seguridad, profesionalismo y
+        un futuro conectado a la tecnología en favor de la salud. El logo no es
+        solo un diseño, es la representación de nuestra visión.
+      </p>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 DosiTech - Logo
+  </footer>
+
+</body>
+</html>

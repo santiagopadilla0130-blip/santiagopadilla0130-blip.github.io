@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DosiTech - Iniciar Sesión</title>
+<link rel="icon" href="logo2.png" type="image/png">
+<style>
+    body { font-family: Arial, sans-serif; background-color: white; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+    .login-container { background: #ffffff; padding: 30px; border-radius: 15px; box-shadow: 0px 5px 20px rgba(0,0,0,0.1); width: 300px; text-align: center; position: relative; }
+    h2 { color: #004aad; margin-bottom: 20px; }
+    input { width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 8px; font-size: 14px; }
+    button { background-color: #004aad; color: white; border: none; padding: 10px; width: 100%; border-radius: 8px; cursor: pointer; font-size: 16px; transition: background 0.3s ease; }
+    button:hover { background-color: #0066ff; }
+    .volver-flecha { position: absolute; top: 15px; left: 15px; font-size: 24px; color: #004aad; text-decoration: none; font-weight: bold; }
+    .registrarse-btn { display: inline-block; margin-top: 15px; text-decoration: none; color: #004aad; font-weight: bold; padding: 8px 12px; border: 1px solid #004aad; border-radius: 8px; transition: background 0.3s, color 0.3s; }
+    .registrarse-btn:hover { background-color: #004aad; color: white; }
+    #mensaje { color: red; margin-top: 10px; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<div class="login-container" id="login-box">
+    <a href="index.html" class="volver-flecha">←</a>
+    <h2>Iniciar Sesión</h2>
+    <form id="loginForm">
+        <input type="email" id="email" placeholder="Correo electrónico" required>
+        <input type="password" id="password" placeholder="Contraseña" required>
+        <button type="submit">Entrar</button>
+    </form>
+    <p id="mensaje"></p>
+    <a href="registro.html" class="registrarse-btn">Registrarse</a>
+</div>
+
+<script>
+    const admins = {
+        "santiago.padilla0130@gmail.com": { nombre: "Santiago Padilla", imagen: "santiago.png", password: "DosiTech_Santi2025!" },
+        "suamendivelsomiguelangel@gmail.com": { nombre: "Miguel Sua", imagen: "miguel.png", password: "DosiTech_Miguel#25" },
+        "proyectoproductivotunaroza2024@gmail.com": { nombre: "Cristian Tunaroza", imagen: "cristian.png", password: "Cris_Tech$2025" },
+        "proyectoproductivoadri@gmail.com": { nombre: "Luz Adriana", imagen: "luz.png", password: "Luz@DosiTech2025" }
+    };
+
+    const pacientes = JSON.parse(localStorage.getItem("usuarios")) || {};
+
+    document.getElementById("loginForm").addEventListener("submit", function(e){
+        e.preventDefault();
+        const email = document.getElementById("email").value.toLowerCase();
+        const password = document.getElementById("password").value;
+        const mensaje = document.getElementById("mensaje");
+
+        if(!email.endsWith("@gmail.com")){
+            mensaje.innerText = "Solo se permiten correos de Gmail";
+            return;
+        }
+
+        // Admin login
+        if(admins[email] && admins[email].password === password){
+            localStorage.setItem("usuario", JSON.stringify({
+                email: email,
+                nombre: admins[email].nombre,
+                imagen: admins[email].imagen,
+                tipo: "admin"
+            }));
+            window.location.href = "index.html";
+        }
+        // Paciente login
+        else if(pacientes[email] && pacientes[email].password === password){
+            if(pacientes[email].suspendido){
+                mensaje.innerText = "Usuario suspendido, contacte al administrador";
+                return;
+            }
+            localStorage.setItem("usuario", JSON.stringify({
+                email: email,
+                tipo: "paciente",
+                imagen: pacientes[email].imagen
+            }));
+            window.location.href = "index.html";
+        }
+        else{
+            mensaje.innerText = "Correo o contraseña incorrecta";
+        }
+    });
+</script>
+
+</body>
+</html>

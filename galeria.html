@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Galería - DosiTech</title>
+  <link rel="icon" href="logo2.png" type="image/png">
+  <link rel="stylesheet" href="estilos.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #004aad, #0077ff);
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+    header h1 { margin: 0; font-size: 2.5em; }
+    header p { margin-top: 10px; font-size: 1.2em; opacity: 0.9; }
+
+    /* Flecha de volver */
+    .flecha-volver {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: #004aad;
+      color: white;
+      font-size: 28px;
+      font-weight: bold;
+      text-decoration: none;
+      padding: 10px 15px;
+      border-radius: 50%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: background 0.3s, transform 0.2s;
+      z-index: 999;
+    }
+    .flecha-volver:hover {
+      background: #0077ff;
+      transform: scale(1.1);
+    }
+
+    /* Galería */
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      padding: 50px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .tarjeta {
+      position: relative;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0px 6px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+      background: white;
+    }
+    .tarjeta:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0px 10px 20px rgba(0,0,0,0.35);
+    }
+
+    .tarjeta img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 4px solid #004aad;
+    }
+
+    .info { padding: 15px; text-align: center; }
+    .info h3 { margin: 10px 0 5px; font-size: 1.3em; color: #004aad; }
+    .info p { font-size: 0.95em; color: #555; }
+
+    /* Overlay */
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,74,173,0.7);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+      font-size: 1.2em;
+      padding: 20px;
+      text-align: center;
+    }
+    .tarjeta:hover .overlay { opacity: 1; }
+
+    /* Footer */
+    footer {
+      background: #004aad;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    /* Foto de perfil flotante */
+    #perfil-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
+    }
+    #perfil-container img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid #004aad;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    #perfil-container img:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 10px #004aad;
+    }
+    #perfil-menu {
+      display: none;
+      position: absolute;
+      bottom: 60px;
+      right: 0;
+      background: white;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    #perfil-menu button {
+      padding: 8px;
+      width: 100%;
+      border: none;
+      background: white;
+      cursor: pointer;
+      border-radius: 8px;
+      font-weight: bold;
+      color: #004aad;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Flecha que lleva al inicio -->
+  <a href="index.html" class="flecha-volver">←</a>
+
+  <header>
+    <h1>Galería de DosiTech</h1>
+    <p>Imágenes de nuestros productos y avances tecnológicos</p>
+  </header>
+
+  <section class="galeria">
+
+    <!-- Tarjeta 1 -->
+    <a href="MaquinaDosiTech.html" class="tarjeta">
+      <img src="maquina.png" alt="Máquina expendedora DosiTech">
+      <div class="overlay">Máquina inteligente de dispensación de medicamentos</div>
+      <div class="info">
+        <h3>Máquina DosiTech</h3>
+        <p>Automatización y precisión en cada dosis.</p>
+      </div>
+    </a>
+
+    <!-- Tarjeta 2 -->
+    <a href="LogoDosiTech.html" class="tarjeta">
+      <img src="logo3.png" alt="Logo DosiTech">
+      <div class="overlay">Innovación y confianza en salud digital</div>
+      <div class="info">
+        <h3>Logo DosiTech</h3>
+        <p>Representación de nuestra marca y visión.</p>
+      </div>
+    </a>
+
+    <!-- Tarjeta 3 -->
+    <a href="Medicamentos.html" class="tarjeta">
+      <img src="pildoras.png" alt="Medicamentos">
+      <div class="overlay">Variedad de medicamentos disponibles</div>
+      <div class="info">
+        <h3>Medicamentos</h3>
+        <p>Amplia disponibilidad para los pacientes.</p>
+      </div>
+    </a>
+
+    <!-- Tarjeta 4 -->
+    <a href="Precision.html" class="tarjeta">
+      <img src="maquina4.png" alt="Precisión DosiTech">
+      <div class="overlay">Tecnología que asegura la dosis correcta</div>
+      <div class="info">
+        <h3>Precisión</h3>
+        <p>Seguridad y exactitud en la dispensación.</p>
+      </div>
+    </a>
+
+    <!-- Tarjeta 5 -->
+    <a href="AppMovil.html" class="tarjeta">
+      <img src="app.png" alt="App Móvil DosiTech">
+      <div class="overlay">Gestión desde tu celular</div>
+      <div class="info">
+        <h3>App Móvil</h3>
+        <p>Control de medicamentos desde el celular.</p>
+      </div>
+    </a>
+
+    <!-- Tarjeta 6 -->
+    <a href="Equipo.html" class="tarjeta">
+      <img src="equipo.png" alt="Equipo DosiTech">
+      <div class="overlay">El equipo de profesionales detrás del proyecto</div>
+      <div class="info">
+        <h3>Equipo DosiTech</h3>
+        <p>Innovación y compromiso en cada paso.</p>
+      </div>
+    </a>
+
+  </section>
+
+  <footer>
+    © 2025 DosiTech - Galería
+  </footer>
+
+  <!-- Foto de perfil flotante -->
+  <div id="perfil-container">
+    <img id="perfil-img" src="paciente.png" alt="Perfil">
+    <div id="perfil-menu">
+      <button id="logout-btn">Cerrar sesión</button>
+    </div>
+  </div>
+
+<script>
+  const usuario = JSON.parse(localStorage.getItem("usuario"));
+  const perfilContainer = document.getElementById("perfil-container");
+  const perfilImg = document.getElementById("perfil-img");
+  const perfilMenu = document.getElementById("perfil-menu");
+
+  if(usuario){
+    perfilImg.src = usuario.imagen ? usuario.imagen : "paciente.png";
+    perfilContainer.style.display = "block";
+  } else {
+    perfilContainer.style.display = "none";
+  }
+
+  perfilImg.addEventListener("click", ()=>{
+    perfilMenu.style.display = perfilMenu.style.display === "block" ? "none" : "block";
+  });
+
+  document.getElementById("logout-btn").addEventListener("click", ()=>{
+    localStorage.removeItem("usuario");
+    perfilContainer.style.display = "none";
+    window.location.reload();
+  });
+</script>
+
+</body>
+</html>

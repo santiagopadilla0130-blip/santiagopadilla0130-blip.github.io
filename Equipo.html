@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Equipo DosiTech</title>
+  <link rel="icon" href="logo2.png" type="image/png">
+  <link rel="stylesheet" href="estilos.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f6f9;
+      color: #333;
+    }
+
+    /* Flecha volver */
+    .flecha-volver {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: #004aad;
+      color: white;
+      font-size: 28px;
+      font-weight: bold;
+      text-decoration: none;
+      padding: 10px 15px;
+      border-radius: 50%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: background 0.3s, transform 0.2s;
+      z-index: 999;
+    }
+    .flecha-volver:hover {
+      background: #0066ff;
+      transform: scale(1.1);
+    }
+
+    /* Tarjeta CV */
+    .perfil {
+      display: flex;
+      flex-wrap: wrap;
+      margin: 40px auto;
+      max-width: 1000px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .perfil-izq {
+      background: #004aad;
+      color: white;
+      flex: 1 1 300px;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    .perfil-izq img {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 4px solid #fff;
+      margin-bottom: 20px;
+    }
+
+    .perfil-izq h2 {
+      margin: 10px 0 5px;
+    }
+
+    .contacto {
+      margin-top: 25px;
+      font-size: 0.95em;
+      text-align: left;
+    }
+    .contacto p {
+      margin: 8px 0;
+    }
+
+    .perfil-der {
+      background: white;
+      flex: 2 1 400px;
+      padding: 30px;
+    }
+
+    .perfil-der h1 {
+      margin: 0;
+      font-size: 2em;
+      color: #004aad;
+    }
+    .perfil-der h3 {
+      margin-top: 5px;
+      font-weight: normal;
+      color: #0077ff;
+    }
+    .perfil-der section {
+      margin-top: 25px;
+    }
+    .perfil-der section h2 {
+      margin-bottom: 10px;
+      color: #004aad;
+      font-size: 1.3em;
+    }
+    .perfil-der ul {
+      list-style: none;
+      padding: 0;
+    }
+    .perfil-der ul li {
+      margin: 5px 0;
+    }
+
+    footer {
+      background: #004aad;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Flecha volver a galería -->
+  <a href="galeria.html" class="flecha-volver">←</a>
+
+  <!-- Perfil Santiago -->
+  <div class="perfil">
+    <div class="perfil-izq">
+      <img src="padilla.jpg.png" alt="Santiago Padilla">
+      <h2>Santiago Padilla</h2>
+      <p>Desarrollador Web</p>
+      <div class="contacto">
+        <p>📧 santiago.padilla0130@gmail.com</p>
+        <p>📞 314 4293992</p>
+        <p>🌐 www.dositech.com</p>
+      </div>
+    </div>
+    <div class="perfil-der">
+      <h1>Santiago Padilla</h1>
+      <h3>Desarrollador Web en DosiTech</h3>
+      <section>
+        <h2>Sobre mí</h2>
+        <p>Soy el encargado del diseño y desarrollo de la plataforma web de DosiTech, asegurando que cada usuario tenga una experiencia moderna, intuitiva y segura.</p>
+      </section>
+      <section>
+        <h2>Funciones</h2>
+        <ul>
+          <li>Diseño de páginas web y aplicación web</li>
+          <li>Integración con base de datos y login</li>
+          <li>Mantenimiento y mejoras constantes</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Habilidades</h2>
+        <ul>
+          <li>HTML, CSS y JavaScript</li>
+          <li>Creatividad y diseño UI</li>
+          <li>Resolución de problemas</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <!-- Perfil Luz Adriana -->
+  <div class="perfil">
+    <div class="perfil-izq">
+      <img src="luz.jpg.png" alt="Luz Adriana">
+      <h2>Luz Adriana</h2>
+      <p>Jefa de Producción</p>
+      <div class="contacto">
+        <p>📧 luz@dositech.com</p>
+        <p>📞 302 4285298</p>
+      </div>
+    </div>
+    <div class="perfil-der">
+      <h1>Luz Adriana</h1>
+      <h3>Jefa de Producción en DosiTech</h3>
+      <section>
+        <h2>Sobre mí</h2>
+        <p>Responsable de la producción y control de calidad de la máquina expendedora de medicamentos, asegurando precisión y eficiencia en cada etapa.</p>
+      </section>
+      <section>
+        <h2>Funciones</h2>
+        <ul>
+          <li>Supervisión de procesos productivos</li>
+          <li>Control de calidad</li>
+          <li>Gestión de recursos</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Habilidades</h2>
+        <ul>
+          <li>Liderazgo</li>
+          <li>Gestión de equipos</li>
+          <li>Planificación estratégica</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <!-- Perfil Cristian -->
+  <div class="perfil">
+    <div class="perfil-izq">
+      <img src="cris.jpg.png" alt="Cristian Tunaroza">
+      <h2>Cristian Tunaroza</h2>
+      <p>Director General</p>
+      <div class="contacto">
+        <p>📧 cristian@dositech.com</p>
+        <p>📞 310 8057756</p>
+      </div>
+    </div>
+    <div class="perfil-der">
+      <h1>Cristian Tunaroza</h1>
+      <h3>Director General en DosiTech</h3>
+      <section>
+        <h2>Sobre mí</h2>
+        <p>Encargado de la visión global de la empresa, coordinación del equipo y toma de decisiones estratégicas para garantizar el éxito del proyecto.</p>
+      </section>
+      <section>
+        <h2>Funciones</h2>
+        <ul>
+          <li>Dirección general del proyecto</li>
+          <li>Gestión del equipo de trabajo</li>
+          <li>Definición de estrategias de crecimiento</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Habilidades</h2>
+        <ul>
+          <li>Liderazgo</li>
+          <li>Comunicación</li>
+          <li>Toma de decisiones</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <!-- Perfil Miguel -->
+  <div class="perfil">
+    <div class="perfil-izq">
+      <img src="sua.jpg.png" alt="Miguel Sua">
+      <h2>Miguel Sua</h2>
+      <p>Director de Marketing</p>
+      <div class="contacto">
+        <p>📧 miguel@dositech.com</p>
+        <p>📞 322 7453590</p>
+      </div>
+    </div>
+    <div class="perfil-der">
+      <h1>Miguel Sua</h1>
+      <h3>Director de Marketing en DosiTech</h3>
+      <section>
+        <h2>Sobre mí</h2>
+        <p>Encargado de la promoción de DosiTech, impulsando la marca, la publicidad y la relación con los clientes para dar a conocer nuestro proyecto innovador.</p>
+      </section>
+      <section>
+        <h2>Funciones</h2>
+        <ul>
+          <li>Estrategias de marketing digital</li>
+          <li>Gestión de redes sociales</li>
+          <li>Publicidad y difusión del proyecto</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Habilidades</h2>
+        <ul>
+          <li>Creatividad</li>
+          <li>Comunicación efectiva</li>
+          <li>Innovación en campañas</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 DosiTech - Equipo de trabajo</p>
+  </footer>
+
+</body>
+</html>

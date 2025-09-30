@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Máquina DosiTech</title>
+  <link rel="icon" href="logo2.png" type="image/png">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #f4f6f9, #e0ecff);
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Flecha volver */
+    .flecha-volver {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: #004aad;
+      color: white;
+      font-size: 28px;
+      font-weight: bold;
+      text-decoration: none;
+      padding: 10px 15px;
+      border-radius: 50%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: background 0.3s, transform 0.2s;
+      z-index: 999;
+    }
+    .flecha-volver:hover {
+      background: #0077ff;
+      transform: scale(1.1);
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #004aad, #0077ff);
+      color: white;
+      text-align: center;
+      padding: 50px 20px;
+      animation: slideDown 1s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5em;
+      animation: fadeIn 2s ease;
+    }
+    header p {
+      margin-top: 10px;
+      font-size: 1.2em;
+      opacity: 0.9;
+      animation: fadeIn 3s ease;
+    }
+
+    /* Contenido */
+    main {
+      flex: 1;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    main > img {
+      max-width: 500px;
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+      margin-bottom: 30px;
+      animation: zoomIn 1s ease;
+    }
+    main p {
+      max-width: 700px;
+      font-size: 1.2em;
+      line-height: 1.6;
+      color: #444;
+      margin: 0 auto 40px auto;
+      animation: fadeIn 2s ease;
+    }
+
+    /* Galería */
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+      justify-items: center;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .imagen-con-nombre {
+      text-align: center;
+    }
+    .imagen-con-nombre img {
+      width: 100%;
+      max-width: 400px; /* mismo tamaño para todas */
+      height: 250px;     /* altura fija para uniformidad */
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    }
+    .imagen-con-nombre h3 {
+      margin-top: 10px;
+      font-size: 1em;
+      color: #004aad;
+    }
+
+    /* Footer */
+    footer {
+      background: #004aad;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      font-size: 0.9em;
+    }
+
+    /* Animaciones */
+    @keyframes slideDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes zoomIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Flecha volver -->
+  <a href="galeria.html" class="flecha-volver">←</a>
+
+  <header>
+    <h1>Máquina DosiTech</h1>
+    <p>Innovación en dispensación automática de medicamentos</p>
+  </header>
+
+  <main>
+    <img src="maquina.png" alt="Máquina DosiTech">
+    <p>
+      La máquina expendedora de DosiTech está diseñada para dispensar medicamentos de manera precisa y segura. 
+      Gracias a su sistema automatizado, garantiza que cada paciente reciba la dosis correcta en el momento adecuado, 
+      reduciendo riesgos y optimizando el cuidado de la salud.
+    </p>
+
+    <!-- Galería de imágenes organizadas -->
+    <div class="galeria">
+      <!-- Primero Máquina de inicio -->
+      <div class="imagen-con-nombre">
+        <img src="Máquina Inicio.jpg" alt="Máquina Inicio">
+        <h3>Máquina Inicio</h3>
+      </div>
+      <div class="imagen-con-nombre">
+        <img src="Máquina Inicio 2.jpg" alt="Máquina Inicio 2">
+        <h3>Máquina Inicio 2</h3>
+      </div>
+
+      <!-- Luego Cascara -->
+      <div class="imagen-con-nombre">
+        <img src="Cascara 1.jpg" alt="Cascara 1">
+        <h3>Cascara 1</h3>
+      </div>
+      <div class="imagen-con-nombre">
+        <img src="Cascara 2.jpg" alt="Cascara 2">
+        <h3>Cascara 2</h3>
+      </div>
+
+      <div class="imagen-con-nombre">
+        <img src="Cascara 3.jpg" alt="Cascara 3">
+        <h3>Cascara 3</h3>
+      </div>
+      <div class="imagen-con-nombre">
+        <img src="Cascara 4.jpg" alt="Cascara 4">
+        <h3>Cascara 4</h3>
+      </div>
+
+      <!-- Circuitos pequeños -->
+      <div class="imagen-con-nombre">
+        <img src="Circuito 1.jpg" alt="Circuito 1">
+        <h3>Circuito 1</h3>
+      </div>
+      <div class="imagen-con-nombre">
+        <img src="Circuito 2.jpg" alt="Circuito 2">
+        <h3>Circuito 2</h3>
+      </div>
+
+      <!-- Los grandes juntos -->
+      <div class="imagen-con-nombre">
+        <img src="Circuito Máquina DosiTech.png" alt="Circuito Máquina DosiTech">
+        <h3>Circuito Máquina DosiTech</h3>
+      </div>
+      <div class="imagen-con-nombre">
+        <img src="Perspectiva de Máquina DosiTech en Tinkercad.png" alt="Perspectiva en Tinkercad">
+        <h3>Perspectiva en Tinkercad</h3>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    © 2025 DosiTech - Máquina DosiTech
+  </footer>
+
+</body>
+</html>

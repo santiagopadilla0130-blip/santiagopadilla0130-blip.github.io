@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DosiTech - Perfil</title>
+  <link rel="icon" href="logo2.png" type="image/png">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f7fc;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .perfil-container {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0px 5px 20px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 350px;
+    }
+
+    h1 {
+      color: #004aad;
+      margin-bottom: 20px;
+    }
+
+    img {
+      border-radius: 50%;
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 16px;
+      margin: 5px 0;
+    }
+
+    .acciones {
+      margin-top: 20px;
+    }
+
+    .acciones button {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      background: #004aad;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .acciones button:hover {
+      background: #0066ff;
+    }
+
+    .cerrar-btn {
+      background: red !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="perfil-container">
+    <h1>Panel de Administrador</h1>
+    <img id="foto" src="" alt="Foto de perfil">
+    <p><strong>Nombre:</strong> <span id="nombre"></span></p>
+    <p><strong>Correo:</strong> <span id="correo"></span></p>
+
+    <div class="acciones">
+      <button onclick="alert('🔍 Aquí iría la gestión de pacientes')">👥 Gestionar Pacientes</button>
+      <button onclick="alert('💊 Aquí iría la administración de medicinas')">💊 Administrar Medicinas</button>
+      <button class="cerrar-btn" onclick="cerrarSesion()">🚪 Cerrar Sesión</button>
+    </div>
+  </div>
+
+  <script>
+    const usuario = JSON.parse(localStorage.getItem("usuario"));
+
+    if (!usuario || usuario.tipo !== "admin") {
+      window.location.href = "login.html"; // bloquea si no es admin
+    } else {
+      document.getElementById("nombre").innerText = usuario.nombre;
+      document.getElementById("correo").innerText = usuario.email;
+      document.getElementById("foto").src = "imagenes/" + usuario.imagen;
+    }
+
+    function cerrarSesion() {
+      localStorage.removeItem("usuario");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>DosiTech - Contáctanos</title>
+  <link rel="icon" href="logo2.png" type="image/png">
+  <link rel="stylesheet" href="estilos.css" />
+  <!-- FontAwesome para iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      background: #fff;
+      color: #000;
+      font-family: Arial, sans-serif;
+    }
+    .contenedor-contacto {
+      max-width: 800px;
+      margin: 40px auto;
+      text-align: center;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,74,173,0.3);
+    }
+    .titulo-centrado {
+      color: #004aad;
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+    .subtitulo-contacto {
+      font-size: 18px;
+      color: #333;
+      margin-bottom: 25px;
+    }
+    .info-contacto {
+      font-size: 20px;
+      margin: 15px 0;
+      color: #000;
+    }
+    .info-contacto p strong {
+      color: #004aad;
+    }
+    .boton-formulario {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 25px;
+      background: #004aad;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+    .boton-formulario:hover {
+      background: #003580;
+    }
+    .redes-sociales {
+      margin-top: 30px;
+    }
+    .redes-sociales h2 {
+      color: #004aad;
+      margin-bottom: 15px;
+    }
+    .redes-sociales a {
+      margin: 0 15px;
+      font-size: 35px;
+      color: #000;
+      transition: 0.3s;
+    }
+    .redes-sociales a:hover {
+      color: #004aad;
+    }
+
+    /* Foto de perfil flotante abajo a la derecha */
+    #perfil-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
+    }
+    #perfil-container img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid #004aad;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    #perfil-container img:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 10px #004aad;
+    }
+    #perfil-menu {
+      display: none;
+      position: absolute;
+      bottom: 60px;
+      right: 0;
+      background: white;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    #perfil-menu button {
+      padding: 8px;
+      width: 100%;
+      border: none;
+      background: white;
+      cursor: pointer;
+      border-radius: 8px;
+      font-weight: bold;
+      color: #004aad;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="barra-superior">
+      <div class="logo-nombre">
+        <img src="logo.jpg" alt="Logo DosiTech" class="logo">
+        <span class="nombre-sitio">DosiTech</span>
+      </div>
+      <nav class="menu-horizontal">
+        <ul>
+          <li><a href="index.html">INICIO</a></li>
+          <li><a href="nosotros.html">NOSOTROS</a></li>
+          <li><a href="sedes.html">SEDES</a></li>
+          <li><a href="contacto.html">CONTACTANOS</a></li>
+          <li><a href="login.html" id="login-link">INICIAR SESIÓN</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="contacto">
+    <div class="contenedor-contacto">
+      <h1 class="titulo-centrado">Contáctanos</h1>
+      <p class="subtitulo-contacto">¡Estamos aquí para atenderte!</p>
+
+      <!-- Datos de contacto -->
+      <div class="info-contacto">
+        <p><strong>Teléfono:</strong> <a href="tel:+573204567890" style="color:#000; text-decoration:none;">+57 320 456 7890</a></p>
+        <p><strong>Correo:</strong> <a href="mailto:contacto@dositech.com" style="color:#000; text-decoration:none;">contacto@dositech.com</a></p>
+      </div>
+
+      <!-- Botón al formulario -->
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdiUgTAqhDsRe-3NpHPSd4pyPGfcDvHZwQFTnd8KOqyADC-jQ/viewform?usp=header" 
+         target="_blank" class="boton-formulario">Ir al Formulario</a>
+
+      <!-- Redes sociales -->
+      <div class="redes-sociales">
+        <h2>Síguenos</h2>
+        <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.facebook.com/" target="_blank"><i class="fab fa-facebook"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Foto de perfil flotante -->
+  <div id="perfil-container">
+    <img id="perfil-img" src="paciente.png" alt="Perfil">
+    <div id="perfil-menu">
+      <button id="logout-btn">Cerrar sesión</button>
+    </div>
+  </div>
+
+<script>
+  const usuario = JSON.parse(localStorage.getItem("usuario"));
+  const perfilContainer = document.getElementById("perfil-container");
+  const perfilImg = document.getElementById("perfil-img");
+  const perfilMenu = document.getElementById("perfil-menu");
+  const loginLink = document.getElementById("login-link");
+
+  // Mostrar perfil si hay usuario
+  if(usuario){
+    perfilImg.src = usuario.imagen ? usuario.imagen : "paciente.png";
+    if(loginLink) loginLink.style.display = "none";
+    perfilContainer.style.display = "block";
+  } else {
+    perfilContainer.style.display = "none";
+  }
+
+  // Toggle menú al hacer click en la imagen
+  perfilImg.addEventListener("click", ()=>{
+    perfilMenu.style.display = perfilMenu.style.display === "block" ? "none" : "block";
+  });
+
+  // Cerrar sesión
+  document.getElementById("logout-btn").addEventListener("click", ()=>{
+    localStorage.removeItem("usuario");
+    perfilContainer.style.display = "none"; // ocultar inmediatamente
+    if(loginLink) loginLink.style.display = "inline-block"; // mostrar login
+  });
+</script>
+
+</body>
+</html>

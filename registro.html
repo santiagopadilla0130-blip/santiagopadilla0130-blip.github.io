@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DosiTech - Registro</title>
+<link rel="icon" href="logo2.png" type="image/png">
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #004aad, #007bff);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.98); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    .registro-container {
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0px 5px 20px rgba(0,0,0,0.2);
+        width: 350px;
+        text-align: center;
+        animation: slideUp 0.8s ease-in-out;
+    }
+
+    @keyframes slideUp {
+        from { transform: translateY(30px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+
+    h2 {
+        color: #004aad;
+        margin-bottom: 20px;
+    }
+
+    input[type="email"],
+    input[type="password"] {
+        width: 100%;
+        padding: 12px;
+        margin: 8px 0;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 14px;
+    }
+
+    button {
+        background-color: #004aad;
+        color: white;
+        border: none;
+        padding: 12px;
+        width: 100%;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background 0.3s ease;
+        margin-top: 10px;
+    }
+
+    button:hover {
+        background-color: #0066ff;
+    }
+
+    .volver-btn {
+        margin-top: 15px;
+        display: inline-block;
+        text-decoration: none;
+        color: #004aad;
+        font-weight: bold;
+        position: relative;
+    }
+
+    .volver-btn::before {
+        content: "🔙";
+        margin-right: 5px;
+        display: inline-block;
+    }
+
+    #mensaje {
+        color: red;
+        margin-top: 10px;
+        font-size: 14px;
+    }
+
+    /* Estilo para el input de foto */
+    #foto {
+        display: none;
+    }
+
+    #foto-label {
+        display: inline-block;
+        background-color: #004aad;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+        text-align: center;
+        transition: background 0.3s;
+        margin-top: 10px;
+    }
+
+    #foto-label:hover {
+        background-color: #0066ff;
+    }
+
+    #preview img {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #004aad;
+        margin-top: 10px;
+    }
+</style>
+</head>
+<body>
+
+<div class="registro-container">
+    <h2>Registro Paciente</h2>
+    <form id="registroForm">
+        <input type="email" id="email" placeholder="Correo Gmail" required>
+        <input type="password" id="password" placeholder="Contraseña" required>
+
+        <input type="file" id="foto" accept="image/*">
+        <label for="foto" id="foto-label">Subir Foto de Perfil</label>
+        <div id="preview"></div>
+
+        <button type="submit">Registrarse</button>
+    </form>
+    <p id="mensaje"></p>
+    <a href="login.html" class="volver-btn">Volver</a>
+</div>
+
+<script>
+    const fotoInput = document.getElementById('foto');
+    const preview = document.getElementById('preview');
+    const label = document.getElementById('foto-label');
+
+    fotoInput.addEventListener('change', () => {
+        if(fotoInput.files && fotoInput.files[0]){
+            const reader = new FileReader();
+            reader.onload = e => {
+                preview.innerHTML = `<img src="${e.target.result}" alt="Preview">`;
+            }
+            reader.readAsDataURL(fotoInput.files[0]);
+            label.innerText = "Cambiar Foto";
+        }
+    });
+
+    document.getElementById("registroForm").addEventListener("submit", function(e){
+        e.preventDefault();
+        const email = document.getElementById("email").value.toLowerCase();
+        const password = document.getElementById("password").value;
+
+        if(!email.endsWith("@gmail.com")){
+            document.getElementById("mensaje").innerText = "Solo se permiten correos de Gmail";
+            return;
+        }
+
+        if(password.length < 6){
+            document.getElementById("mensaje").innerText = "La contraseña debe tener al menos 6 caracteres";
+            return;
+        }
+
+        if(fotoInput.files.length === 0){
+            document.getElementById("mensaje").innerText = "Debes subir una foto de perfil";
+            return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = e => {
+            const fotoBase64 = e.target.result;
+            let usuarios = JSON.parse(localStorage.getItem("usuarios")) || {};
+
+            if(usuarios[email]){
+                document.getElementById("mensaje").innerText = "Este correo ya está registrado";
+                return;
+            }
+
+            usuarios[email] = {
+                email: email,
+                password: password,
+                tipo: "paciente",
+                imagen: fotoBase64
+            };
+
+            localStorage.setItem("usuarios", JSON.stringify(usuarios));
+            alert("Registro exitoso. Ahora puedes iniciar sesión.");
+            window.location.href = "login.html";
+        };
+        reader.readAsDataURL(fotoInput.files[0]);
+    });
+</script>
+
+</body>
+</html>
